@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio RFID – Ludovic Bonnard</title>
+<meta name="description" content="Portfolio de Ludovic Bonnard : poste de préparation et d'identification RFID (S7-1200, KTP700, IO-Link). Recherche un stage en automatisme mars–mai 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poste de préparation et d'identification RFID – Ludovic Bonnard">
+<meta property="og:description" content="Projet S7-1200, pupitre KTP700, maître IO-Link AL1304 et tête RFID DTI600. Recherche un stage en automatisme mars–mai 2027.">
+<meta property="og:image" content="https://ludovic-bonnard.github.io/projet-rfid/photos/platine.jpg">
+<meta property="og:url" content="https://ludovic-bonnard.github.io/projet-rfid/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23e8251a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -264,7 +271,7 @@ document.getElementById('prog').innerHTML=prog.map(p=>`<div><span class="chip ${
 const gal=[
  ["ihm-bibliotheque","Bibliothèque.","Liste déroulante des 5 catégories, navigation, ajout, désactivation et réactivation d'une valeur."],
  ["ihm-fiche-carton","Fiche carton.","Choix des valeurs actives catégorie par catégorie, avec le voyant de présence du badge."]];
-document.getElementById('gal').innerHTML=gal.map(g=>`<figure><img src="photos/${g[0]}.png" alt="Vue ${g[1]} du pupitre KTP700" loading="lazy"><figcaption><b>${g[1]}</b> ${g[2]}</figcaption></figure>`).join('');
+document.getElementById('gal').innerHTML=gal.map(g=>`<figure><img src="photos/${g[0]}.png" alt="Vue ${g[1].replace('.','')} du pupitre KTP700" loading="lazy"><figcaption><b>${g[1]}</b> ${g[2]}</figcaption></figure>`).join('');
 }
 </script>
 </body>
