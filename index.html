@@ -169,7 +169,7 @@ figcaption b{font-weight:600}
   <h3>Exemples de vues du pupitre (simulation WinCC)</h3>
   <div class="gal" id="gal"></div>
   <h3>Extraits du programme dans TIA Portal</h3>
-  <figure class="code"><img src="photos/tia-fb20.png" alt="TIA Portal V18 : arborescence des blocs rangés en dossiers et code SCL du bloc FB20 Lecture_Ecriture" loading="lazy"><figcaption><b>Exemple en SCL : FB20, lecture du badge.</b> La commande est lancée une seule fois, puis un pas à pas en CASE récupère les 64 octets par morceaux de 28. À gauche, les blocs rangés par fonction : séquence, bibliothèque, RFID.</figcaption></figure>
+  <figure class="code"><img src="photos/tia-fb20.png" alt="TIA Portal V18 : arborescence des blocs rangés en dossiers et code SCL du bloc FB20 Lecture_Ecriture" loading="lazy"><figcaption><b>Exemple en SCL : FB20, lecture du tag.</b> La commande est lancée une seule fois, puis un pas à pas en CASE récupère les 64 octets par morceaux de 28. À gauche, les blocs rangés par fonction : séquence, bibliothèque, RFID.</figcaption></figure>
   <figure class="code" style="margin-top:28px"><img src="photos/tia-fb10-ladder.png" alt="TIA Portal V18 : réseau ladder du bloc FB10 qui enregistre une nouvelle valeur dans la bibliothèque, avec le bouton Annuler" loading="lazy"><figcaption><b>Exemple en ladder : FB10, ajout d'une valeur.</b> La valeur saisie n'est écrite dans la bibliothèque que si ce n'est pas un doublon, que la case visée est libre et que le champ n'est pas vide. Annuler vide simplement le champ.</figcaption></figure>
  </div>
 </section>
@@ -206,10 +206,10 @@ figcaption b{font-weight:600}
  <div class="wrap">
   <h2>Ce que j'ai réalisé</h2>
   <div class="feat">
-   <div class="k"><h3>Le poste complet, du pupitre au tag</h3><p>Programme S7-1200 et pupitre KTP700 : bibliothèque de références modifiable sans toucher au programme, fiche carton, écriture puis relecture du tag.</p></div>
-   <div><h3>La communication RFID en IO-Link</h3><p>Port X01 du maître AL1304 configuré en IO-Link (32 octets + PQI), paramètres de la tête DTI600 réglés en IO-Link avec moneo, et bloc SCL qui échange les données avec la tête.</p></div>
+   <div class="k"><h3>Le poste, du pupitre au tag</h3><p>Programme S7-1200 et pupitre KTP700 : bibliothèque de références modifiable sans toucher au programme (terminée), fiche carton et séquence d'écriture puis relecture du tag (en cours).</p></div>
+   <div><h3>La communication RFID en IO-Link</h3><p>Port X01 du maître AL1304 configuré en IO-Link (32 octets + PQI), paramètres de la tête DTI600 vérifiés avec moneo, et bloc SCL qui échange les données avec la tête.</p></div>
    <div><h3>Un format de données partagé</h3><p>Les 64 octets du tag, avec checksum, définis et validés avec l'étudiant du poste 2 qui lit les cartons à la réception.</p></div>
-   <div><h3>Un programme structuré</h3><p>Ladder pour la logique et le GRAFCET, SCL pour les traitements de données. Défauts gérés avec acquittement depuis le pupitre.</p></div>
+   <div><h3>Un programme structuré</h3><p>Ladder pour la logique et le GRAFCET, SCL pour les traitements de données. Blocs rangés par fonction (séquence, bibliothèque, RFID) et nommés clairement.</p></div>
   </div>
  </div>
 </section>
@@ -270,7 +270,7 @@ document.getElementById('prog').innerHTML=prog.map(p=>`<div><span class="chip ${
 
 const gal=[
  ["ihm-bibliotheque","Bibliothèque.","Liste déroulante des 5 catégories, navigation, ajout, désactivation et réactivation d'une valeur."],
- ["ihm-fiche-carton","Fiche carton.","Choix des valeurs actives catégorie par catégorie, avec le voyant de présence du badge."]];
+ ["ihm-fiche-carton","Fiche carton.","Choix des valeurs actives catégorie par catégorie, avec le voyant de présence du tag."]];
 document.getElementById('gal').innerHTML=gal.map(g=>`<figure><img src="photos/${g[0]}.png" alt="Vue ${g[1].replace('.','')} du pupitre KTP700" loading="lazy"><figcaption><b>${g[1]}</b> ${g[2]}</figcaption></figure>`).join('');
 }
 </script>
